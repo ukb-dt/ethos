@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermodynamic–Neural Stack | UKB Civilization</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #101010, #000);
+      color: #e6e6e6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-top: 2rem;
+    }
+    svg {
+      display: block;
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+    .layer {
+      stroke-width: 2;
+      fill: none;
+    }
+    .label {
+      font-size: 0.9rem;
+      text-anchor: middle;
+      fill: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ellison Epoch — Thermodynamic–Neural Stack</h1>
+  <svg id="stackViz" width="800" height="700"></svg>
+  <div style="text-align:center; max-width:700px; margin:auto; font-size:0.95rem;">
+    $$E_{AI\text{-}Civ}(t) = \int_{Oracle}^{Capital\,Markets} \frac{d^2E_x}{dt^2}\,dt * \varepsilon_{xt} * C_x$$<br>
+    <em>The full thermodynamic loop: <a href="">data</a> <a href="">soil</a> → compute roots → power trunk → intelligence branches → value canopy.</em>
+  </div>
+  <script>
+    const svg = d3.select('#stackViz');
+    const width = 800;
+    const height = 700;
+    const centerX = width / 2;
+
+    const layers = [
+      { name: 'Canopy', color: '#3ddc97', y: 100, radius: 250 },
+      { name: 'Branches', color: '#55c1ff', y: 200, radius: 180 },
+      { name: 'Trunk', color: '#ffca3a', y: 340, radius: 80 },
+      { name: 'Roots', color: '#ff595e', y: 480, radius: 140 },
+      { name: 'Soil', color: '#8c1eff', y: 600, radius: 220 }
+    ];
+
+    svg.selectAll('circle.layer')
+      .data(layers)
+      .enter()
+      .append('circle')
+      .attr('class', 'layer')
+      .attr('cx', centerX)
+      .attr('cy', d => d.y)
+      .attr('r', d => d.radius)
+      .attr('stroke', d => d.color)
+      .attr('opacity', 0.6)
+      .style('filter', 'drop-shadow(0 0 10px #fff3)');
+
+    svg.selectAll('text.label')
+      .data(layers)
+      .enter()
+      .append('text')
+      .attr('class', 'label')
+      .attr('x', centerX)
+      .attr('y', d => d.y)
+      .text(d => d.name);
+
+    // Animate pulse for energy flow
+    function animatePulse() {
+      svg.selectAll('circle.layer')
+        .transition()
+        .duration(3000)
+        .ease(d3.easeSinInOut)
+        .attr('r', d => d.radius * 1.05)
+        .transition()
+        .duration(3000)
+        .ease(d3.easeSinInOut)
+        .attr('r', d => d.radius)
+        .on('end', animatePulse);
+    }
+
+    animatePulse();
+  </script>
+</body>
+</html>
